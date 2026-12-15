@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-4227
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.surveyinterviewingisco4227.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-4227")
+  (:iri-base "https://itonami.cloud/ns/survey-interviewing-isco-4227#")
+
+  (class :survey-interviewing-isco-4227/SurveyOperation
+    (:extends [:kotoba/Resource])
+    (:implements [:survey-interviewing-isco-4227/DomainGovernedArtifact])
+    (:primary-key :survey-interviewing-isco-4227/operationId)
+    (:required [:survey-interviewing-isco-4227/operationId :survey-interviewing-isco-4227/operationCode :survey-interviewing-isco-4227/isActive :survey-interviewing-isco-4227/registeredAt :survey-interviewing-isco-4227/complexityScore :survey-interviewing-isco-4227/phaseId])
+    (:invariant "Every SurveyOperation must exist in the registry before any InterviewSession can reference it.")
+    (:meaning "Closed registry of legal operations"))
+
+  (class :survey-interviewing-isco-4227/InterviewSession
+    (:extends [:kotoba/Resource])
+    (:implements [:survey-interviewing-isco-4227/DomainGovernedArtifact])
+    (:primary-key :survey-interviewing-isco-4227/sessionId)
+    (:required [:survey-interviewing-isco-4227/sessionId :survey-interviewing-isco-4227/respondentRef :survey-interviewing-isco-4227/startedAt :survey-interviewing-isco-4227/completedAt :survey-interviewing-isco-4227/responseCount :survey-interviewing-isco-4227/isAborted :survey-interviewing-isco-4227/operationId :survey-interviewing-isco-4227/profileId])
+    (:invariant "A GovernanceDecision of type 'refuse' must block any downstream commit action on the associated InterviewSession.")
+    (:meaning "Independent refusal layer"))
+
+  (class :survey-interviewing-isco-4227/GovernanceDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:survey-interviewing-isco-4227/DomainGovernedArtifact])
+    (:primary-key :survey-interviewing-isco-4227/decisionId)
+    (:required [:survey-interviewing-isco-4227/decisionId :survey-interviewing-isco-4227/decisionType :survey-interviewing-isco-4227/rationale :survey-interviewing-isco-4227/decidedAt :survey-interviewing-isco-4227/confidenceLevel :survey-interviewing-isco-4227/sessionId])
+    (:invariant "Each AuditLedgerEntry.previousHash must match the entryId of the immediately preceding entry, ensuring tamper-evidence.")
+    (:meaning "Append-only audit ledger"))
+
+  (class :survey-interviewing-isco-4227/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:survey-interviewing-isco-4227/DomainGovernedArtifact])
+    (:primary-key :survey-interviewing-isco-4227/entryId)
+    (:required [:survey-interviewing-isco-4227/entryId :survey-interviewing-isco-4227/previousHash :survey-interviewing-isco-4227/actionType :survey-interviewing-isco-4227/recordedAt :survey-interviewing-isco-4227/payloadSize :survey-interviewing-isco-4227/decisionId])
+    (:invariant "SurveyPhase.sequenceOrder values must form a contiguous integer sequence starting from 1 with no gaps.")
+    (:meaning "Declared run phase orchestration"))
+
+  (class :survey-interviewing-isco-4227/SurveyPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:survey-interviewing-isco-4227/DomainGovernedArtifact])
+    (:primary-key :survey-interviewing-isco-4227/phaseId)
+    (:required [:survey-interviewing-isco-4227/phaseId :survey-interviewing-isco-4227/phaseName :survey-interviewing-isco-4227/sequenceOrder :survey-interviewing-isco-4227/isTerminal :survey-interviewing-isco-4227/estimatedDurationMs])
+    (:invariant "An InterviewerProfile must have a non-null certifiedAt timestamp before any InterviewSession can be linked to it.")
+    (:meaning "Identity verification for interviewers"))
+
+  (class :survey-interviewing-isco-4227/InterviewerProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:survey-interviewing-isco-4227/DomainGovernedArtifact])
+    (:primary-key :survey-interviewing-isco-4227/profileId)
+    (:required [:survey-interviewing-isco-4227/profileId :survey-interviewing-isco-4227/displayName :survey-interviewing-isco-4227/iscoCode :survey-interviewing-isco-4227/certifiedAt :survey-interviewing-isco-4227/totalSessions])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Profile record for a survey interviewer operating under ISCO-08 4227 classification."))
+
+  (relation :survey-interviewing-isco-4227/operationHasSession
+    (:from :survey-interviewing-isco-4227/SurveyOperation)
+    (:to :survey-interviewing-isco-4227/InterviewSession)
+    (:foreign-key :survey-interviewing-isco-4227/operationId))
+
+  (relation :survey-interviewing-isco-4227/sessionReceivedDecision
+    (:from :survey-interviewing-isco-4227/InterviewSession)
+    (:to :survey-interviewing-isco-4227/GovernanceDecision)
+    (:foreign-key :survey-interviewing-isco-4227/sessionId))
+
+  (relation :survey-interviewing-isco-4227/decisionRecordedInLedger
+    (:from :survey-interviewing-isco-4227/GovernanceDecision)
+    (:to :survey-interviewing-isco-4227/AuditLedgerEntry)
+    (:foreign-key :survey-interviewing-isco-4227/decisionId))
+
+  (relation :survey-interviewing-isco-4227/phaseContainsOperation
+    (:from :survey-interviewing-isco-4227/SurveyPhase)
+    (:to :survey-interviewing-isco-4227/SurveyOperation)
+    (:foreign-key :survey-interviewing-isco-4227/phaseId))
+
+  (relation :survey-interviewing-isco-4227/interviewerConductedSession
+    (:from :survey-interviewing-isco-4227/InterviewerProfile)
+    (:to :survey-interviewing-isco-4227/InterviewSession)
+    (:foreign-key :survey-interviewing-isco-4227/profileId))
+
+  (action :survey-interviewing-isco-4227/register-survey-operation
+    (:target :survey-interviewing-isco-4227/SurveyOperation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new legal survey operation in the closed registry."))
+
+  (action :survey-interviewing-isco-4227/initiate-interview-session
+    (:target :survey-interviewing-isco-4227/InterviewSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Opens a new interview session for a survey respondent."))
+
+  (action :survey-interviewing-isco-4227/issue-governance-decision
+    (:target :survey-interviewing-isco-4227/GovernanceDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Produces an independent governance decision (commit, hold, or refuse) for a session."))
+
+  (action :survey-interviewing-isco-4227/append-audit-ledger-entry
+    (:target :survey-interviewing-isco-4227/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends a new chained entry to the append-only audit ledger."))
+
+  (action :survey-interviewing-isco-4227/certify-interviewer-profile
+    (:target :survey-interviewing-isco-4227/InterviewerProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Certifies an interviewer profile under ISCO-08 4227 classification."))
+
+)
