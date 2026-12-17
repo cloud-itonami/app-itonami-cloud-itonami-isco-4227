@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-4227" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-422-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.surveyinterviewingisco4227" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco4227" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco4227" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Community Survey Practice Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Governed ontology for ISCO-08 4227 (Survey and Market Research Interviewers) covering interview operations, governance decisions, audit ledgers, and survey phases." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/survey-interviewing-isco-4227-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-4227 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-4227: cloud-itonami-isco-4227" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco4227ToRepositoryAnchor",
+    "fromObject": "Isco4227SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco4227ToCanonicalParent",
+    "fromObject": "Isco4227SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 7 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-4227-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "SurveyOperation": "operationId",
-  "InterviewSession": "sessionId",
-  "GovernanceDecision": "decisionId",
-  "AuditLedgerEntry": "entryId",
-  "SurveyPhase": "phaseId",
-  "InterviewerProfile": "profileId"
+  "Isco4227SchemeEntry": "schemeEntryId",
+  "Isco4227ConceptNode": "conceptNodeId",
+  "Isco4227CrosswalkEdge": "crosswalkEdgeId",
+  "Isco4227Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "register-survey-operation": {
-    "objectType": "SurveyOperation",
-    "primaryKey": "operationId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco4227SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "initiate-interview-session": {
-    "objectType": "InterviewSession",
-    "primaryKey": "sessionId"
+  "register-concept-node": {
+    "objectType": "Isco4227ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "issue-governance-decision": {
-    "objectType": "GovernanceDecision",
-    "primaryKey": "decisionId"
-  },
-  "append-audit-ledger-entry": {
-    "objectType": "AuditLedgerEntry",
-    "primaryKey": "entryId"
-  },
-  "certify-interviewer-profile": {
-    "objectType": "InterviewerProfile",
-    "primaryKey": "profileId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco4227CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

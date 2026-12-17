@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SurveyOperation } from './SurveyOperation.js';
-import type { GovernanceDecision } from './GovernanceDecision.js';
-import type { InterviewerProfile } from './InterviewerProfile.js';
+import type { Isco4227SchemeEntry } from './Isco4227SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace InterviewSession {
+export namespace Isco4227Receipt {
   export type PropertyKeys =
-    | 'completedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAborted'
-    | 'operationId'
-    | 'profileId'
-    | 'respondentRef'
-    | 'responseCount'
-    | 'sessionId'
-    | 'startedAt'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly decisions: GovernanceDecision.ObjectSet;
-    readonly interviewer: $SingleLinkAccessor<InterviewerProfile>;
-    readonly operation: $SingleLinkAccessor<SurveyOperation>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco4227SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,45 +70,39 @@ export namespace InterviewSession {
     /**
      *   property status: active
      *
-     *   display name: 'IsAborted'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isAborted: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperationId'
+     *   display name: 'ReceiptId'
      */
-    readonly operationId: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ProfileId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly profileId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RespondentRef'
+     *   display name: 'RootCid'
      */
-    readonly respondentRef: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResponseCount'
+     *   display name: 'SchemeEntryId'
      */
-    readonly responseCount: $PropType['integer'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionId'
+     *   display name: 'StorageBackend'
      */
-    readonly sessionId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'StartedAt'
-     */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -125,38 +115,44 @@ export namespace InterviewSession {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<InterviewSession, InterviewSession.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco4227Receipt, Isco4227Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof InterviewSession.Props = keyof InterviewSession.Props,
-  > = $Osdk.Instance<InterviewSession, OPTIONS, K>;
+    K extends keyof Isco4227Receipt.Props = keyof Isco4227Receipt.Props,
+  > = $Osdk.Instance<Isco4227Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof InterviewSession.Props = keyof InterviewSession.Props,
+    K extends keyof Isco4227Receipt.Props = keyof Isco4227Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface InterviewSession extends $ObjectTypeDefinition {
+export interface Isco4227Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'InterviewSession';
-  primaryKeyApiName: 'sessionId';
+  apiName: 'Isco4227Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: InterviewSession.ObjectSet;
-    props: InterviewSession.Props;
-    linksType: InterviewSession.Links;
-    strictProps: InterviewSession.StrictProps;
-    requiredProps: 'sessionId';
-    apiName: 'InterviewSession';
-    description: 'A single survey interview session conducted by an interviewer, tracking progress and outcomes.';
-    displayName: 'Interview Session';
+    objectSet: Isco4227Receipt.ObjectSet;
+    props: Isco4227Receipt.Props;
+    linksType: Isco4227Receipt.Links;
+    strictProps: Isco4227Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco4227Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-4227.';
+    displayName: 'ISCO-4227 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -164,26 +160,24 @@ export interface InterviewSession extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      decisions: $ObjectMetadata.Link<GovernanceDecision, true>;
-      interviewer: $ObjectMetadata.Link<InterviewerProfile, false>;
-      operation: $ObjectMetadata.Link<SurveyOperation, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco4227SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'sessionId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -211,45 +205,39 @@ export interface InterviewSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAborted'
+       *   display name: 'OntologyVerificationState'
        */
-      isAborted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationId'
+       *   display name: 'ReceiptId'
        */
-      operationId: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProfileId'
+       *   display name: 'RepositoryAnchorId'
        */
-      profileId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RespondentRef'
+       *   display name: 'RootCid'
        */
-      respondentRef: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResponseCount'
+       *   display name: 'SchemeEntryId'
        */
-      responseCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionId'
+       *   display name: 'StorageBackend'
        */
-      sessionId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'StartedAt'
-       */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -262,22 +250,28 @@ export interface InterviewSession extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.InterviewSession';
+    rid: 'ri.Isco4227Receipt';
     status: 'ACTIVE';
-    titleProperty: 'sessionId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const InterviewSession = {
+export const Isco4227Receipt = {
   type: 'object',
-  apiName: 'InterviewSession',
+  apiName: 'Isco4227Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'sessionId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.InterviewSession',
+    rid: 'ri.Isco4227Receipt',
   },
-} satisfies InterviewSession & { internalDoNotUseMetadata: { rid: string } } as InterviewSession;
+} satisfies Isco4227Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco4227Receipt;
